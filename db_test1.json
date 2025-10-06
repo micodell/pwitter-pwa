@@ -1,0 +1,16 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "username": "admin@pwitter",
+            "password": "admin123"
+        },
+        {
+            "id": 2,
+            "username": "mimi",
+            "password": "asd"
+        }
+    ],
+    "posts": [],
+    "comments": []
+}

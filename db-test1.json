@@ -1,0 +1,112 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "JSON Server Tutorial",
+      "userId": "2",
+      "content": "This is a great tool for mocking APIs."
+    },
+    {
+      "id": "2",
+      "title": "Understanding REST APIs",
+      "userId": "3",
+      "content": "A guide to the principles of RESTful architecture."
+    },
+    {
+      "id": "9f76",
+      "title": "Simple PWA Tutorial",
+      "content": "Introduction to PWA",
+      "userId": "1"
+    },
+    {
+      "id": "34dc",
+      "title": "Just Another PWA Tutorial",
+      "content": "Part 2 of Simple PWA Tutorial",
+      "userId": "1"
+    },
+    {
+      "id": "816c",
+      "userId": "1",
+      "title": "Test 1 PWA",
+      "content": "waduh, ini tes apa ya hahahaha 😂🤠"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "body": "Excellent article!",
+      "postId": "1"
+    },
+    {
+      "id": "2",
+      "body": "Very informative.",
+      "postId": "2"
+    },
+    {
+      "id": "3",
+      "body": "Thank you for your tutorial.",
+      "postId": "1"
+    },
+    {
+      "id": "f987",
+      "postId": "9f76",
+      "body": "Looking forward for next chapter"
+    },
+    {
+      "id": "2468",
+      "postId": "816c",
+      "body": "Hah?! Kenapa?? Susah kah???",
+      "userId": "4"
+    },
+    {
+      "id": "5924",
+      "postId": "816c",
+      "body": "Oh my pumpkin!",
+      "userId": "4"
+    },
+    {
+      "id": "2fba",
+      "postId": "34dc",
+      "body": "Waiting for it",
+      "userId": "3"
+    },
+    {
+      "id": "bb8f",
+      "postId": "34dc",
+      "body": "minta materinya pak ",
+      "userId": "4"
+    },
+    {
+      "id": "2bfe",
+      "postId": "9f76",
+      "body": "mau dong!",
+      "userId": "4"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "username": "admin",
+      "password": "admin"
+    },
+    {
+      "id": "2",
+      "name": "John Doe",
+      "username": "john",
+      "password": "passwordjohn"
+    },
+    {
+      "id": "3",
+      "name": "Jane Smith",
+      "username": "jane",
+      "password": "passwordjane"
+    },
+    {
+      "id": "4",
+      "name": "Michelle",
+      "username": "c14240169",
+      "password": "passmimi"
+    }
+  ]
+}

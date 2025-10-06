@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" password="width=device-width, initial-scale=1.0">
+    <title>Login to Pwitter</title>
+    <link rel="manifest" href="./manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <header id="header"></header>
+
+    <main class="flex justify-center items-center mt-20 md:mt-32">
+        <div class="w-full max-w-sm p-8 bg-white rounded-lg shadow-md">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Welcome to Pwitter</h1>
+            <form id="login-form" class="">
+                <div class="flex items-center gap-3 mb-5">
+                    <label for="username" class="block mb-2 text-sm font-medium text-gray-900">Username</label>
+                    <input type="username" id="username" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Username" required />
+                </div>
+                <div class="flex items-center gap-3 mb-5">
+                    <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+                    <input type="password" id="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Password" required />
+                </div>
+                <button type="submit" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-800 font-medium rounded-lg text-sm w-full  px-5 py-2.5 text-center">LOGIN</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+<script src="./main.js"></script>
+<script>
+    if (localStorage.getItem('authenticatedUser')) {
+        window.location.href = './index.html';
+    }
+
+    const loginForm = document.getElementById('login-form');
+    loginForm.addEventListener('submit', async(e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        await handleLogin(username, password);
+    });
+
+    async function handleLogin(username, password) {
+        const response = await fetch('http://localhost:3000/users');
+        const users = await response.json();
+        const user = users.find(u => u.username === username && u.password === password);
+
+        if (user) {
+            localStorage.setItem('authenticatedUser', JSON.stringify(user));
+            // Redirect to main page or show content
+            window.location.href = './index.html';
+        } else {
+            console.log(user);
+            alert('Invalid username or password!');
+        }
+    }
+</script>
+</html>

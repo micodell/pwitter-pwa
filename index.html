@@ -70,9 +70,9 @@
         async function loadPostsAndComments() {
             try {
                 const [postsRes, commentsRes, usersRes] = await Promise.all([
-                    fetch('https://tqjzp5kd-3000.asse.devtunnels.ms//posts'),
-                    fetch('https://tqjzp5kd-3000.asse.devtunnels.ms//comments'),
-                    fetch('https://tqjzp5kd-3000.asse.devtunnels.ms//users')
+                    fetch('http://localhost:3000/posts'),
+                    fetch('http://localhost:3000/comments'),
+                    fetch('http://localhost:3000/users')
                 ]);
                 const posts = await postsRes.json();
                 const comments = await commentsRes.json();

@@ -52,6 +52,10 @@
 </body>
 <script src="./main.js"></script>
 <script>
+    const DB_URL_posts = 'http://localhost:3000/posts';
+    const DB_URL_comments = 'http://localhost:3000/comments';
+    const DB_URL_users = 'http://localhost:3000/users';
+
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js')
@@ -70,9 +74,9 @@
         async function loadPostsAndComments() {
             try {
                 const [postsRes, commentsRes, usersRes] = await Promise.all([
-                    fetch('http://localhost:3000/posts'),
-                    fetch('http://localhost:3000/comments'),
-                    fetch('http://localhost:3000/users')
+                    fetch(DB_URL_posts),
+                    fetch(DB_URL_comments),
+                    fetch(DB_URL_users)
                 ]);
                 const posts = await postsRes.json();
                 const comments = await commentsRes.json();
@@ -126,7 +130,7 @@
             const content = document.getElementById('content').value;
             const newPost = { userId: authenticatedUser.id, title, content };
 
-            await fetch('http://localhost:3000/posts', {
+            await fetch(DB_URL_posts, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newPost),
@@ -147,7 +151,7 @@
                 userId: authenticatedUser.id
             };
 
-            await fetch('http://localhost:3000/comments', {
+            await fetch(DB_URL_comments, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newComment),

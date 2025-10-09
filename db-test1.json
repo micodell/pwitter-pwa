@@ -29,6 +29,12 @@
       "userId": "1",
       "title": "Test 1 PWA",
       "content": "waduh, ini tes apa ya hahahaha 😂🤠"
+    },
+    {
+      "id": "6522",
+      "userId": "4",
+      "title": "UTS AMBW",
+      "content": "PWA\n1. go to pwabuilder.com/imageGenerator\n2. process it then get the icons json\n3. make manifest.json that have:\n\ta. name\n\tb. short_name\n\tc. start_url (usually index.html)\n\td. display (standalone)\n\te. background-color\n\tf. description\n\tg. icons\n4. add the manifest.json to the index.html\n <link rel=”manifest” href=”/manifest.json”>\n5. make sw.js for service worker.\n\t- install\n\t- activate\n\texample:\n\t// Service Worker\n\tself.addEventListener('install', (e) => {\n    \t\tconsole.log(\"SW installing\");\n\t});\n\tself.addEventListener('activate', (e) => {\n    \t\tconsole.log(\"SW activated\");\n\t});\n6. Async function \nPromise object and its states:\n- Pending: new Promise\n- Resolved: succeseded Promise\n- Rejected: failed Promise\nhandle the success or failed Promise using .then or .catch function.\n* only one .catch function needed even if multiple Promise object chained.\n7. Fetch\nRequest, response, event\n8. Caching Storage\nSync → local storage\nAsync → Cache API *, indexed DB\n\tCache API basic\n\t\ncaches.open('v1').then(cache => {\n  cache.addAll([\n    '/',\n    '/index.html',\n    '/style.css',\n    '/app.js'\n  ]);\n});\n\nMethods: \ncaches.open() → create new cache if not exist\ncaches.keys() → list of all created caches\ncaches.has() → check if cache exist\ncaches.delete() → delete caches"
     }
   ],
   "comments": [

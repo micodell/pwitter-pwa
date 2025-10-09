@@ -126,7 +126,7 @@
             const content = document.getElementById('content').value;
             const newPost = { userId: authenticatedUser.id, title, content };
 
-            await fetch('https://tqjzp5kd-3000.asse.devtunnels.ms//posts', {
+            await fetch('http://localhost:3000/posts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newPost),
@@ -147,7 +147,7 @@
                 userId: authenticatedUser.id
             };
 
-            await fetch('https://tqjzp5kd-3000.asse.devtunnels.ms//comments', {
+            await fetch('http://localhost:3000/comments', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newComment),
